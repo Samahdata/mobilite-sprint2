@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+data/silver/
+data/gold.db
+data/bronze/_mongo_fallback/
+data/logs/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+data/demo/

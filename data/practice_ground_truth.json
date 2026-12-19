@@ -1,0 +1,50 @@
+{
+  "note": "Practice data made with tools/make_practice_data.py, not the instructor's sample.",
+  "planted": {
+    "weather_dst_fallback": [
+      "open-meteo_2019-11.json: '2019-11-03T01:00' appears twice (fall-back)",
+      "open-meteo_2021-11.json: '2021-11-07T01:00' appears twice (fall-back)",
+      "open-meteo_2023-11.json: '2023-11-05T01:00' appears twice (fall-back)",
+      "open-meteo_2024-11.json: '2024-11-03T01:00' appears twice (fall-back)"
+    ],
+    "weather_missing_hours": {
+      "file": "open-meteo_2023-07.json",
+      "hours": 6,
+      "where": "2023-07-12 09:00–14:00"
+    },
+    "weather_refetch_overlap": {
+      "file": "open-meteo_2024-08.json",
+      "duplicate_hours": 24,
+      "where": "2024-08-10 appears twice"
+    },
+    "era_a_cross_file_duplicates": 500,
+    "era_a_duration_over_2h": 140,
+    "stations_2019_capitalised_Code_header": true,
+    "era_b_end_before_start": 300,
+    "era_b_never_docked": 520,
+    "stations_2021_latlon_swapped": {
+      "pk": 1114,
+      "name": "Saint-Denis / Guy",
+      "rides_starting_there": 552,
+      "rides_ending_there": 561
+    },
+    "era_c_2023": {
+      "station_name_variants": 2500,
+      "end_coords_at_0_0": 180,
+      "never_docked": 1120,
+      "outage_days_without_rides": "2023-06-19 to 2023-06-21 (3 days)",
+      "rides_before_traps": 56000
+    },
+    "era_c_2024": {
+      "station_name_variants": 2500,
+      "never_docked": 1200,
+      "reexport_duplicate_rows": 3600,
+      "rides_before_traps": 60000
+    },
+    "member_flag_disappears_2022": "era_c files have no is_member column"
+  },
+  "expected_drift": {
+    "2021->2023": "schema changed era_b -> era_c; is_member availability 1.0 -> 0.0 (broken)",
+    "2023->2024": "median duration about -24 %; evening peak 17 h -> 18 h; same schema"
+  }
+}

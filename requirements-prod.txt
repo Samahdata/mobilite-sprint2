@@ -1,0 +1,10 @@
+# What the scheduled job needs (Docker image and VM). requirements.txt adds the notebook / plotting / test tools.
+pandas>=2.2
+numpy>=1.26
+pyarrow>=15
+scipy>=1.12
+pandera>=0.24
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+pymongo>=4.6
+requests>=2.31

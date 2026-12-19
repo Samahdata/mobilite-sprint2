@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" font-family="DejaVu Sans, Inter, Segoe UI, sans-serif">
+  <!-- Mobilité Montréal — Sprint 2 architecture (student version). Drawn by hand as SVG. -->
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4b5563"/></marker>
+    <marker id="r" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b42318"/></marker>
+    <marker id="p" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6941c6"/></marker>
+  </defs>
+  <rect width="1240" height="780" fill="#ffffff"/>
+  <text x="28" y="40" font-size="21" font-weight="700" fill="#111827">Mobilité Montréal — BIXI + weather pipeline (Sprint 2)</text>
+  <text x="28" y="62" font-size="12.5" fill="#4b5563">One monthly batch job · bronze → silver → gold · stops on unknown schema or failed gate · idempotent (delete-insert by season/month)</text>
+
+  <!-- column headers -->
+  <g font-size="12" font-weight="700" letter-spacing="0.5">
+    <text x="28" y="98" fill="#374151">SOURCES</text>
+    <text x="238" y="98" fill="#9a3412">BRONZE · raw, immutable</text>
+    <text x="498" y="98" fill="#1d4ed8">SILVER · uniform, validated</text>
+    <text x="768" y="98" fill="#047857">GOLD · Neon PostgreSQL</text>
+    <text x="1040" y="98" fill="#374151">CONSUMERS</text>
+  </g>
+
+  <!-- sources -->
+  <rect x="28" y="110" width="180" height="92" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="118" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">BIXI open data</text>
+  <text x="118" y="154" text-anchor="middle" font-size="11" fill="#4b5563">1 zip / season (CC BY 4.0)</text>
+  <text x="118" y="170" text-anchor="middle" font-size="11" fill="#4b5563">3 formats: era_a · era_b · era_c</text>
+  <text x="118" y="186" text-anchor="middle" font-size="11" fill="#4b5563">download_bixi.py</text>
+
+  <rect x="28" y="222" width="180" height="76" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="118" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Open-Meteo API</text>
+  <text x="118" y="266" text-anchor="middle" font-size="11" fill="#4b5563">hourly weather, Montréal</text>
+  <text x="118" y="282" text-anchor="middle" font-size="11" fill="#4b5563">JSON, 1 call / month</text>
+
+  <!-- bronze -->
+  <rect x="238" y="110" width="230" height="76" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text x="353" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Raw files</text>
+  <text x="353" y="154" text-anchor="middle" font-size="11" fill="#4b5563">data/bronze/ (local · VM)</text>
+  <text x="353" y="170" text-anchor="middle" font-size="11" fill="#4b5563">byte-for-byte, sha256 per file</text>
+
+  <rect x="238" y="200" width="230" height="140" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text x="353" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">MongoDB Atlas (M0)</text>
+  <g font-size="11" fill="#4b5563" text-anchor="middle">
+    <text x="353" y="244">file_manifest · sha256, era, columns</text>
+    <text x="353" y="260">weather_raw · API JSON as received</text>
+    <text x="353" y="276">pipeline_runs · every step + status</text>
+    <text x="353" y="292">dq_results · cleaning counts</text>
+    <text x="353" y="308">drift_reports</text>
+  </g>
+  <text x="353" y="328" text-anchor="middle" font-size="10.5" fill="#9a3412">re-registering a file = no-op</text>
+
+  <!-- silver -->
+  <rect x="498" y="110" width="240" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="618" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Schema registry</text>
+  <text x="618" y="154" text-anchor="middle" font-size="11" fill="#4b5563">header fingerprint → era → adapter</text>
+  <text x="618" y="170" text-anchor="middle" font-size="11" fill="#4b5563">→ 1 ride schema, tz America/Toronto</text>
+  <text x="618" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">unknown header ⇒ SchemaDriftError</text>
+
+  <rect x="498" y="220" width="240" height="120" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="618" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Clean + gates → parquet</text>
+  <g font-size="11" fill="#4b5563" text-anchor="middle">
+    <text x="618" y="264">7 cleaning rules, every repair counted</text>
+    <text x="618" y="280">pandera hard gate · share warnings</text>
+    <text x="618" y="296">rides/season=YYYY/month=MM/</text>
+    <text x="618" y="312">weather: 1 row/hour, gaps NaN, DST</text>
+  </g>
+  <text x="618" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">failed gate ⇒ QualityGateError</text>
+
+  <!-- gold -->
+  <rect x="768" y="110" width="240" height="230" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+  <text x="888" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Marts (schema gold)</text>
+  <g font-size="11" fill="#4b5563" text-anchor="middle">
+    <text x="888" y="154">daily_rides (+ weather, member_share)</text>
+    <text x="888" y="170">hourly_profile · station_day</text>
+    <text x="888" y="186">weather_daily · weather_hourly</text>
+  </g>
+  <text x="888" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Ops tables (schema ops)</text>
+  <g font-size="11" fill="#4b5563" text-anchor="middle">
+    <text x="888" y="234">schema_registry · dq_results</text>
+    <text x="888" y="250">pipeline_runs · drift_report</text>
+    <text x="888" y="270">(Mongo documents → typed rows)</text>
+  </g>
+  <text x="888" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">delete-insert by (season, month)</text>
+  <text x="888" y="316" text-anchor="middle" font-size="11" fill="#047857">run twice ⇒ same row counts</text>
+
+  <!-- consumers -->
+  <rect x="1040" y="110" width="172" height="62" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1126" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Analysts (SQL)</text>
+  <text x="1126" y="154" text-anchor="middle" font-size="10.5" fill="#4b5563">read-only role</text>
+  <rect x="1040" y="184" width="172" height="62" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1126" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Dashboard</text>
+  <text x="1126" y="228" text-anchor="middle" font-size="10.5" fill="#4b5563">Streamlit</text>
+  <rect x="1040" y="258" width="172" height="82" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1126" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Sprint 3 models</text>
+  <text x="1126" y="302" text-anchor="middle" font-size="10.5" fill="#4b5563">feature store</text>
+  <text x="1126" y="318" text-anchor="middle" font-size="10.5" fill="#4b5563">(retrain on drift)</text>
+
+  <!-- data-flow arrows -->
+  <g stroke="#4b5563" stroke-width="1.6" fill="none">
+    <path d="M208,150 L236,150" marker-end="url(#a)"/>
+    <path d="M208,260 L236,260" marker-end="url(#a)"/>
+    <path d="M468,148 L496,158" marker-end="url(#a)"/>
+    <path d="M468,268 L496,268" marker-end="url(#a)"/>
+    <path d="M618,206 L618,218" marker-end="url(#a)"/>
+    <path d="M738,280 L766,280" marker-end="url(#a)"/>
+    <path d="M1008,141 L1038,141" marker-end="url(#a)"/>
+    <path d="M1008,215 L1038,215" marker-end="url(#a)"/>
+    <path d="M1008,299 L1038,299" marker-end="url(#a)"/>
+  </g>
+  <!-- Mongo → Postgres projection -->
+  <path d="M353,340 C353,372 820,372 860,342" stroke="#6941c6" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#p)"/>
+  <text x="1010" y="372" text-anchor="middle" font-size="11" fill="#6941c6">Mongo documents → typed, keyed rows</text><text x="1010" y="387" text-anchor="middle" font-size="11" fill="#6941c6">(ops.*, weather_hourly), provenance kept</text>
+
+  <!-- orchestration -->
+  <rect x="28" y="410" width="1184" height="150" rx="12" fill="#faf5ff" stroke="#6941c6" stroke-width="1.8"/>
+  <text x="48" y="436" font-size="13.5" font-weight="700" fill="#6941c6">ORCHESTRATION — one command per month:  python -m src.run_pipeline  (no args = last month)  →  exit 0 ok · exit 1 stopped</text>
+
+  <rect x="48" y="452" width="560" height="94" rx="10" fill="#ffffff" stroke="#6941c6" stroke-width="1.3"/>
+  <text x="64" y="474" font-size="12.5" font-weight="700" fill="#111827">Path A · no Docker — e2-micro VM (us-central1) + cron</text>
+  <g font-size="11" fill="#4b5563">
+    <text x="64" y="494">cron 15 6 6 * * → venv python → run_pipeline (REQUIRE_REMOTE=1)</text>
+    <text x="64" y="510">secrets: .env on the VM (chmod 600) · logs: data/logs/cron.log</text>
+    <text x="64" y="526">runs 24/7 even though the job lasts ~1 min / month</text>
+  </g>
+
+  <rect x="632" y="452" width="560" height="94" rx="10" fill="#ffffff" stroke="#6941c6" stroke-width="1.3"/>
+  <text x="648" y="474" font-size="12.5" font-weight="700" fill="#111827">Path B · Docker — Cloud Scheduler → Cloud Run Job (us-central1)</text>
+  <g font-size="11" fill="#4b5563">
+    <text x="648" y="494">image from Dockerfile (requirements-prod) · practice bronze baked in · real seasons: --download</text>
+    <text x="648" y="510">secrets: Secret Manager → env vars, never in the image</text>
+    <text x="648" y="526">scales to zero · exit 1 ⇒ execution marked failed</text>
+  </g>
+  <path d="M618,410 L618,344" stroke="#6941c6" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#p)"/>
+  <text x="626" y="400" font-size="11" fill="#6941c6">triggers</text>
+
+  <!-- monitoring and alert path -->
+  <rect x="28" y="584" width="1184" height="170" rx="12" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="48" y="610" font-size="13.5" font-weight="700" fill="#b42318">WHERE FAILURES SURFACE — monitoring and alert path</text>
+  <g font-size="11.5" fill="#111827">
+    <text x="48" y="636"><tspan font-weight="700">Hard stops (exit 1):</tspan> unknown header (SchemaDriftError) · pandera gate (QualityGateError) · weather arrays of unequal length · store unreachable in production</text>
+    <text x="48" y="658"><tspan font-weight="700">Warnings (logged, run continues):</tspan> duplicate share &gt; 5 % · missing end station &gt; 2 % · rows in ≠ rows out (the difference is the cleaning log)</text>
+    <text x="48" y="680"><tspan font-weight="700">Drift (ops.drift_report):</tspan> schema era · KPI continuity (is_member) · PSI on duration, hour, station mix, weekday (0.10 / 0.25) · daily volume</text>
+  </g>
+  <g font-size="11.5" fill="#b42318" font-weight="700">
+    <text x="48" y="712">exit 1</text>
+    <text x="230" y="712">Cloud Run: failed execution</text>
+    <text x="490" y="712">alert policy (failed count &gt; 0)</text>
+    <text x="760" y="712">e-mail to the data engineer</text>
+  </g>
+  <g stroke="#b42318" stroke-width="1.6" fill="none">
+    <path d="M96,708 L222,708" marker-end="url(#r)"/>
+    <path d="M436,708 L482,708" marker-end="url(#r)"/>
+    <path d="M708,708 L752,708" marker-end="url(#r)"/>
+  </g>
+  <text x="48" y="738" font-size="11.5" fill="#111827">Every step and every failure is also written to <tspan font-weight="700">pipeline_runs</tspan> (Mongo) and copied to <tspan font-weight="700">ops.pipeline_runs</tspan> (Postgres) — on the VM, the cron log and this table are the record.</text>
+</svg>

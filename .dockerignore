@@ -1,0 +1,14 @@
+.env
+.venv/
+.git/
+notebooks/
+tests/
+docs/
+__pycache__/
+*.pyc
+*.ipynb
+data/silver/
+data/gold.db
+data/logs/
+data/demo/
+data/bronze/_mongo_fallback/

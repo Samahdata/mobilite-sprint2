@@ -1,0 +1,221 @@
+Code,name,latitude,longitude
+6001,Atwater / Bernard,45.477897,-73.554773
+6002,Atwater / Berri,45.544361,-73.575324
+6003,Atwater / Notre-Dame,45.557161,-73.638455
+6004,Atwater / Ontario,45.487876,-73.588738
+6005,Beaubien / Bernard,45.478809,-73.619982
+6006,Beaubien / Chambord,45.554914,-73.600885
+6007,Beaubien / Côte-Sainte-Catherine,45.489914,-73.581736
+6008,Beaubien / Gilford,45.531052,-73.619795
+6009,Beaubien / Mont-Royal,45.547511,-73.561289
+6010,Beaubien / Papineau,45.481987,-73.54245
+6011,Beaubien / Rachel,45.530224,-73.592247
+6012,Beaubien / Saint-Denis,45.55933,-73.541176
+6013,Beaubien / University,45.478329,-73.648135
+6014,Bernard / Côte-Sainte-Catherine,45.528268,-73.586654
+6015,Bernard / Fairmount,45.504359,-73.594615
+6016,Bernard / Gilford,45.47642,-73.572215
+6017,Bernard / Saint-Viateur,45.464786,-73.618953
+6018,Bernard / de la Commune,45.463814,-73.659901
+6019,Berri / Notre-Dame,45.466483,-73.57766
+6020,Berri / Saint-Hubert,45.516372,-73.659257
+6021,Berri / Wellington,45.476944,-73.554237
+6022,Boyer / Guy,45.526499,-73.639111
+6023,Boyer / Saint-Urbain,45.509224,-73.564253
+6024,Boyer / Sainte-Catherine,45.481235,-73.577297
+6025,Boyer / Sherbrooke,45.492498,-73.646662
+6026,Bélanger / Bernard,45.550083,-73.569805
+6027,Bélanger / Chambord,45.513612,-73.549188
+6028,Bélanger / Garnier,45.549622,-73.57697
+6029,Bélanger / Gilford,45.534943,-73.57397
+6030,Bélanger / Saint-Viateur,45.490748,-73.62493
+6031,Chambord / Fairmount,45.517134,-73.646965
+6032,Chambord / Ontario,45.495473,-73.633324
+6033,Chambord / Peel,45.476698,-73.628242
+6034,Chambord / Sherbrooke,45.558972,-73.611701
+6035,Chambord / Van Horne,45.556597,-73.569751
+6036,Chambord / de la Commune,45.493716,-73.578959
+6037,Clark / Bélanger,45.53324,-73.593772
+6038,Clark / Guy,45.53849,-73.542368
+6039,Clark / Jean-Talon,45.509012,-73.606112
+6040,Clark / Mont-Royal,45.52067,-73.563257
+6041,Clark / Notre-Dame,45.479702,-73.645107
+6042,Clark / Saint-Hubert,45.474387,-73.582591
+6043,Clark / Saint-Urbain,45.530566,-73.646949
+6044,Clark / de la Commune,45.545397,-73.637773
+6045,Côte-Sainte-Catherine / Notre-Dame,45.530604,-73.552252
+6046,Côte-Sainte-Catherine / Ontario,45.502394,-73.551699
+6047,Côte-Sainte-Catherine / Saint-Denis,45.479155,-73.575674
+6048,Côte-Sainte-Catherine / Sherbrooke,45.514076,-73.554025
+6049,Duluth / Bélanger,45.463887,-73.580003
+6050,Duluth / Clark,45.486256,-73.652031
+6051,Duluth / de Lorimier,45.473345,-73.600795
+6052,Duluth / de Maisonneuve,45.501381,-73.570781
+6053,Fairmount / Fullum,45.494231,-73.648292
+6054,Fairmount / Gilford,45.496883,-73.563796
+6055,Fairmount / Laurier,45.482602,-73.571901
+6056,Fairmount / Peel,45.486236,-73.594657
+6057,Fairmount / Saint-Urbain,45.514248,-73.574307
+6058,Fullum / Marie-Anne,45.511881,-73.590603
+6059,Fullum / Peel,45.532352,-73.609279
+6060,Fullum / Sherbrooke,45.553223,-73.593303
+6061,Fullum / University,45.508834,-73.542749
+6062,Garnier / Jean-Talon,45.534061,-73.559748
+6063,Garnier / Marie-Anne,45.476342,-73.558791
+6064,Garnier / Peel,45.493907,-73.600266
+6065,Garnier / University,45.52948,-73.544376
+6066,Garnier / de Maisonneuve,45.558745,-73.631565
+6067,Gilford / Boyer,45.499161,-73.570732
+6068,Gilford / Côte-Sainte-Catherine,45.514949,-73.611525
+6069,Gilford / Peel,45.503272,-73.570782
+6070,Gilford / Rachel,45.479177,-73.563827
+6071,Gilford / Sainte-Catherine,45.501572,-73.608591
+6072,Gilford / de Maisonneuve,45.522409,-73.651246
+6073,Guy / Atwater,45.479065,-73.549158
+6074,Guy / Duluth,45.55348,-73.656289
+6075,Guy / Fullum,45.493958,-73.651416
+6076,Guy / Mont-Royal,45.479572,-73.596373
+6077,Guy / Ontario,45.543658,-73.595001
+6078,Guy / Rachel,45.550269,-73.55439
+6079,Guy / Saint-Denis,45.558037,-73.637593
+6080,Jean-Talon / Bernard,45.473059,-73.568199
+6081,Jean-Talon / Côte-Sainte-Catherine,45.559088,-73.644006
+6082,Jean-Talon / Duluth,45.54137,-73.545048
+6083,Jean-Talon / Mont-Royal,45.478795,-73.575039
+6084,Jean-Talon / Notre-Dame,45.505045,-73.550331
+6085,Jean-Talon / Papineau,45.549507,-73.620591
+6086,Jean-Talon / Sherbrooke,45.540842,-73.584741
+6087,Laurier / Chambord,45.478958,-73.609234
+6088,Laurier / Clark,45.473292,-73.612649
+6089,Laurier / Duluth,45.54006,-73.554555
+6090,Laurier / Papineau,45.538179,-73.634391
+6091,Laurier / Peel,45.543522,-73.58262
+6092,Laurier / Van Horne,45.509794,-73.615455
+6093,Marie-Anne / Boyer,45.487078,-73.633277
+6094,Marie-Anne / Masson,45.478068,-73.555435
+6095,Marie-Anne / Saint-Laurent,45.513441,-73.551388
+6096,Masson / Duluth,45.497522,-73.607937
+6097,Masson / Notre-Dame,45.482516,-73.647298
+6098,Masson / Saint-Hubert,45.477554,-73.587427
+6099,Masson / Saint-Laurent,45.521765,-73.550145
+6100,Masson / Saint-Zotique,45.471048,-73.590834
+6101,Masson / Sainte-Catherine,45.498647,-73.581746
+6102,Masson / Wellington,45.55779,-73.614071
+6103,Mont-Royal / Fullum,45.516598,-73.645069
+6104,Mont-Royal / Guy,45.54911,-73.546982
+6105,Mont-Royal / Jean-Talon,45.495853,-73.639978
+6106,Mont-Royal / Laurier,45.537898,-73.648559
+6107,Mont-Royal / Saint-Viateur,45.546659,-73.612033
+6108,Mont-Royal / de la Commune,45.535056,-73.596948
+6109,Métro Atwater (Van Horne / Saint-Zotique),45.495355,-73.599993
+6110,Métro Beaubien (Clark / Papineau),45.545119,-73.586251
+6111,Métro Berri-UQAM (Fullum / Van Horne),45.509818,-73.652768
+6112,Métro Jean-Talon (Laurier / Masson),45.513656,-73.583583
+6113,Métro Laurier (Van Horne / University),45.484885,-73.656145
+6114,Métro Mont-Royal (Van Horne / Ontario),45.499671,-73.569028
+6115,Métro Papineau (Saint-Viateur / Boyer),45.471181,-73.549144
+6116,Métro Peel (de Maisonneuve / Masson),45.514221,-73.651027
+6117,Métro Rosemont (Jean-Talon / Garnier),45.556494,-73.627753
+6118,Métro Sherbrooke (University / Clark),45.491503,-73.557168
+6119,Notre-Dame / Atwater,45.498733,-73.608273
+6120,Notre-Dame / Bernard,45.49121,-73.625615
+6121,Notre-Dame / Bélanger,45.466115,-73.570706
+6122,Notre-Dame / Chambord,45.486541,-73.604199
+6123,Notre-Dame / Garnier,45.555725,-73.617022
+6124,Ontario / Atwater,45.547915,-73.543544
+6125,Ontario / Chambord,45.509977,-73.541983
+6126,Ontario / Fullum,45.519325,-73.542795
+6127,Ontario / Saint-Hubert,45.558232,-73.547546
+6128,Ontario / Saint-Urbain,45.528507,-73.654629
+6129,Papineau / Duluth,45.533397,-73.569773
+6130,Papineau / Masson,45.47718,-73.598915
+6131,Papineau / Parthenais,45.542351,-73.546974
+6132,Papineau / Rachel,45.499595,-73.651221
+6133,Papineau / de Maisonneuve,45.501158,-73.609786
+6134,Parthenais / Boyer,45.522056,-73.589014
+6135,Parthenais / Chambord,45.551079,-73.563956
+6136,Parthenais / Côte-Sainte-Catherine,45.515126,-73.605158
+6137,Parthenais / Gilford,45.547379,-73.573379
+6138,Parthenais / Papineau,45.502427,-73.575421
+6139,Parthenais / Saint-Urbain,45.523896,-73.653675
+6140,Parthenais / University,45.525201,-73.609181
+6141,Peel / Gilford,45.497997,-73.601958
+6142,Peel / Guy,45.557039,-73.604972
+6143,Peel / Mont-Royal,45.47893,-73.623694
+6144,Peel / Saint-Denis,45.466657,-73.575863
+6145,Peel / Sherbrooke,45.487018,-73.609648
+6146,Peel / University,45.498897,-73.557573
+6147,Peel / de Maisonneuve,45.527858,-73.577401
+6148,Rachel / Berri,45.528329,-73.624572
+6149,Rachel / Boyer,45.549783,-73.622104
+6150,Rachel / Saint-Viateur,45.550255,-73.626051
+6151,Rachel / Saint-Zotique,45.479068,-73.653345
+6152,Saint-Denis / Côte-Sainte-Catherine,45.550407,-73.627916
+6153,Saint-Denis / Fullum,45.496097,-73.567122
+6154,Saint-Denis / Guy,45.522249,-73.55434
+6155,Saint-Hubert / Atwater,45.525939,-73.583129
+6156,Saint-Hubert / Bernard,45.511573,-73.57644
+6157,Saint-Hubert / Masson,45.539052,-73.648983
+6158,Saint-Hubert / Mont-Royal,45.547619,-73.584228
+6159,Saint-Hubert / Peel,45.533195,-73.585828
+6160,Saint-Hubert / Saint-Viateur,45.53523,-73.588301
+6161,Saint-Hubert / Sainte-Catherine,45.534828,-73.578049
+6162,Saint-Hubert / Sherbrooke,45.543497,-73.65129
+6163,Saint-Laurent / Chambord,45.486374,-73.564783
+6164,Saint-Laurent / Notre-Dame,45.502942,-73.648747
+6165,Saint-Laurent / Saint-Zotique,45.512882,-73.579059
+6166,Saint-Laurent / Wellington,45.494086,-73.546388
+6167,Saint-Laurent / de la Commune,45.524381,-73.655585
+6168,Saint-Urbain / Gilford,45.488975,-73.588358
+6169,Saint-Urbain / Parthenais,45.526447,-73.594042
+6170,Saint-Urbain / de Lorimier,45.491625,-73.541551
+6171,Saint-Viateur / Clark,45.556992,-73.650518
+6172,Saint-Viateur / Duluth,45.549502,-73.567524
+6173,Saint-Viateur / Garnier,45.553698,-73.640707
+6174,Saint-Viateur / Gilford,45.46265,-73.591435
+6175,Saint-Viateur / Notre-Dame,45.552089,-73.626354
+6176,Saint-Viateur / Saint-Denis,45.464796,-73.641522
+6177,Saint-Viateur / Saint-Zotique,45.515223,-73.652269
+6178,Saint-Viateur / de la Commune,45.493845,-73.587161
+6179,Saint-Zotique / Duluth,45.509645,-73.60857
+6180,Saint-Zotique / Fairmount,45.545326,-73.590576
+6181,Saint-Zotique / Guy,45.557144,-73.658339
+6182,Sainte-Catherine / Garnier,45.531354,-73.635875
+6183,Sainte-Catherine / Jean-Talon,45.48841,-73.586055
+6184,Sainte-Catherine / Saint-Hubert,45.552056,-73.655941
+6185,Sainte-Catherine / Saint-Viateur,45.529772,-73.623671
+6186,Sherbrooke / Beaubien,45.521675,-73.597077
+6187,Sherbrooke / Parthenais,45.542074,-73.563103
+6188,Sherbrooke / Sainte-Catherine,45.487221,-73.589355
+6189,Sherbrooke / de la Commune,45.556765,-73.626401
+6190,University / Beaubien,45.547807,-73.596371
+6191,Van Horne / Bélanger,45.53744,-73.583717
+6192,Van Horne / Chambord,45.515314,-73.623
+6193,Van Horne / Guy,45.493023,-73.575172
+6194,Van Horne / Jean-Talon,45.497543,-73.551716
+6195,Van Horne / Rachel,45.493052,-73.550276
+6196,Van Horne / Saint-Denis,45.559088,-73.645012
+6197,Van Horne / Saint-Urbain,45.473227,-73.657401
+6198,Van Horne / Saint-Viateur,45.486507,-73.635245
+6199,Wellington / Chambord,45.524477,-73.591532
+6200,Wellington / Fairmount,45.544569,-73.551446
+6201,Wellington / Garnier,45.50004,-73.562104
+6202,Wellington / Marie-Anne,45.493842,-73.580954
+6203,Wellington / Masson,45.493581,-73.541333
+6204,Wellington / Ontario,45.524123,-73.569534
+6205,Wellington / Parthenais,45.462926,-73.540583
+6206,de Lorimier / Clark,45.552616,-73.653744
+6207,de Lorimier / Fairmount,45.470999,-73.547706
+6208,de Lorimier / Gilford,45.522828,-73.622941
+6209,de Lorimier / Laurier,45.521447,-73.658972
+6210,de Maisonneuve / Berri,45.52076,-73.614379
+6211,de Maisonneuve / Boyer,45.545288,-73.592081
+6212,de Maisonneuve / Notre-Dame,45.480822,-73.634756
+6213,de Maisonneuve / Parthenais,45.543594,-73.604088
+6214,de Maisonneuve / Saint-Hubert,45.518234,-73.653544
+6215,de la Commune / Clark,45.557625,-73.630361
+6216,de la Commune / Duluth,45.463368,-73.623247
+6217,de la Commune / Fullum,45.472165,-73.622475
+6218,de la Commune / Peel,45.470886,-73.607255
+6219,de la Commune / Saint-Zotique,45.520953,-73.633594
+6220,de la Commune / University,45.533886,-73.559465
