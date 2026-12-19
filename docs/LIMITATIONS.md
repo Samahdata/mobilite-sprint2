@@ -37,8 +37,8 @@ The instructor's `sprint2_sample_data` folders were missing from the shared pack
 - **Practice and real data can mix.** Practice silver files with another name stayed next to the real 2023 ones and were
   loaded together into gold. I found it by listing the partitions, moved the practice files out and reloaded gold for 2023.
   A real fix would write each run into a clean partition, or key silver files by season and source.
-- **Neon now holds a mix:** real 2021 and 2023, practice 2019 and 2024. The scheduled jobs (`--sample`) would reload practice
-  2021 and 2023 on their next run, because the image and the VM carry the practice files.
+- **Neon now holds a mix:** real 2021 and 2023, practice 2019 and 2024. The scheduled jobs (`--sample`) would have reloaded
+  practice 2021 and 2023 on their next run (the image and the VM carry the practice files); they were deleted on 19 Dec.
 - **Memory:** the silver step keeps every chunk of a file in memory. 11.8 M rows worked on a 16 GB laptop but would not on
   the 1 GB e2-micro VM or in a 2 GB Cloud Run job. Fix: write each chunk's partitions as it goes.
 - **Drift artefacts:** the station-mix PSI (1.76) compares station codes (2021) with station names (2023), so most of it is the
@@ -49,7 +49,7 @@ The instructor's `sprint2_sample_data` folders were missing from the shared pack
 
 ## 5. Deployment and operations
 
-- **Atlas network access is open to `0.0.0.0/0`.** Cloud Run has no fixed outgoing IP. The password is the only protection; a production setup would use VPC peering or a fixed egress IP.
+- **Atlas network access was open to `0.0.0.0/0` while the GCP jobs existed.** Cloud Run has no fixed outgoing IP, so the password was the only protection. After the cleanup (19 Dec 2026) the access list holds only my own IP. A production setup would use VPC peering or a fixed egress IP.
 - **Drift cannot run inside Cloud Run as built.** A fresh container has the silver parquet of the current season only, and drift needs two seasons. Drift runs locally or on the VM. Fix: keep silver in a GCS bucket.
 - **The scheduled Cloud Run job and the VM cron process the practice data** baked into the image or copied to the VM (`--sample`). Running real seasons on schedule means `--download`, which downloads the whole season zip again on every run and depends on bixi.com being reachable. A real season (millions of rides) also needs more memory than the free e2-micro VM has (1 GB).
 - **The infrastructure lives in `us-central1`, not in Canada**, to stay in the free tier. That is fine for open data, but a dataset with personal data might have to stay in a Canadian region.
@@ -63,7 +63,7 @@ The instructor's `sprint2_sample_data` folders were missing from the shared pack
 - **Two deployment bugs found and fixed:** `.dockerignore` excluded every bronze file (the first 4 Cloud Run executions failed
   with "no rides files found"), and on the VM the timezone stayed UTC and the test cron line overlapped itself (a run takes
   ~5–7 min on e2-micro). Fixes: removed the `.dockerignore` line; restart cron after the timezone change; `flock` in the crontab.
-- **Cost:** a $1 budget alert is set. Everything is deleted after grading with `deploy/99_cleanup.sh`.
+- **Cost:** a $1 budget alert is set. Everything was deleted on 19 Dec 2026, after the evidence was saved (`deploy/99_cleanup.sh`), so the scheduled jobs can no longer reload practice data into Neon. The scripts `00`–`02` redeploy it in about 40 minutes.
 
 ## 6. Personal data (Law 25)
 
