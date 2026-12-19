@@ -30,11 +30,22 @@ The instructor's `sprint2_sample_data` folders were missing from the shared pack
 
 ## 4. Real seasons
 
-**Status (19 Dec 2026): not run yet.** All results in this repository come from the practice data (section 3).
-The downloader is ready (`python -m src.download_bixi --seasons 2021 2023 2024`, file-name bug fixed in fix 9), but the real
-files were not processed before the deadline. Risks I expect: a real season has millions of rows and the silver step keeps all
-chunks of a file in memory, so a laptop with little RAM may struggle; the CSV names inside the real zips may differ from the
-practice names. If a real file raises `SchemaDriftError`, that is a finding to report here, not a failure.
+**Status (19 Dec 2026): 2021 and 2023 ran on the real BIXI files; 2024 did not** (time). Numbers are in the README.
+
+- **Two problems only the real files showed** (now fixes 10 and 11): the 2023 CSV has no year in its name
+  (`DonneesOuvertes (1).csv`), and 91 of 11.8 M rides have an empty start station, which stopped the season at the hard gate.
+- **Practice and real data can mix.** Practice silver files with another name stayed next to the real 2023 ones and were
+  loaded together into gold. I found it by listing the partitions, moved the practice files out and reloaded gold for 2023.
+  A real fix would write each run into a clean partition, or key silver files by season and source.
+- **Neon now holds a mix:** real 2021 and 2023, practice 2019 and 2024. The scheduled jobs (`--sample`) would reload practice
+  2021 and 2023 on their next run, because the image and the VM carry the practice files.
+- **Memory:** the silver step keeps every chunk of a file in memory. 11.8 M rows worked on a 16 GB laptop but would not on
+  the 1 GB e2-micro VM or in a 2 GB Cloud Run job. Fix: write each chunk's partitions as it goes.
+- **Drift artefacts:** the station-mix PSI (1.76) compares station codes (2021) with station names (2023), so most of it is the
+  key change, not riders. A code ↔ name map from the 2021 stations file would make the two comparable. The KS test is
+  "significant" on any difference when n is in the millions; PSI is the better measure here.
+- **DST:** era_b timestamps are local without an offset, so the ambiguous fall-back hour becomes NaT and is dropped and counted
+  (`unparseable_start_ts`). era_c (epoch ms, UTC) has no such loss.
 
 ## 5. Deployment and operations
 

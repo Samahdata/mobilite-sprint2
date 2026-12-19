@@ -55,7 +55,33 @@ python -m src.run_pipeline --file data/demo/new_format_2026.csv   # SchemaDriftE
   `tools/make_practice_data.py` builds a seeded replica of the three BIXI formats (2019, 2021, 2023, 2024) and 32 months of
   weather, with the **14 planted defects of the brief**. Exact counts: `data/practice_ground_truth.json`. Rebuilding it gives the same bytes.
 - **Real data:** `python -m src.download_bixi --seasons 2021 2023 2024`, then `python -m src.run_pipeline --season 2023` for each season
-  (this also fetches the weather for April to November).
+  (this also fetches the weather for April to November). **2021 and 2023 were run on the real files** (results below).
+  Move the practice files out of `data/bronze/` and `data/silver/` first, or they are read together with the real ones.
+
+## Results on the REAL BIXI data (2021 and 2023, run on my laptop, 19 Dec 2026)
+
+Run with `python -m src.download_bixi --seasons 2021 2023` then `python -m src.run_pipeline --season 2021` / `--season 2023`,
+on Atlas + Neon (16 GB RAM laptop, about 19 min per season). The practice files were moved out of `data/bronze/` first.
+
+| | 2021 (era_b) | 2023 (era_c) |
+|---|---|---|
+| Real file | `2021_donnees_ouvertes.csv` (336 MB) + `2021_stations.csv` | `DonneesOuvertes (1).csv` (1.87 GB), no stations file |
+| Rows in → silver | 5 566 351 → **5 481 219** (1.5 % removed) | 11 790 840 → **11 523 690** (2.3 % removed) |
+| Gold `daily_rides` / `station_day` | 221 days / 146 197 rows | 264 days / 177 256 rows |
+| Soft-gate warnings | none | none |
+
+**Drift 2021 → 2023 on real data:** schema era `era_b` → `era_c` (**changed**) · `is_member` availability 1.00 → 0.00 (**broken**) ·
+duration PSI 0.001, median 10.8 → 10.6 min (stable; KS p = 5e-13 is "significant" only because n is huge) · peak hour 17 → 17 (stable) ·
+weekend share 0.28 → 0.27 (stable) · mean rides per day **24 802 → 43 650 (+76 %, growth)** · station mix PSI 1.76 (**major**, but
+mostly an artefact: 2021 keys are station codes and 2023 keys are station names, 818 → 927 stations).
+
+**What the real files did that the practice data did not** (two new fixes, see `CHANGES.md`):
+1. The 2023 CSV is named `DonneesOuvertes (1).csv`, with no year, so `--season 2023` found nothing → **fix 10** (season from folder).
+2. 91 rides in 2023 have an empty start station; the hard gate stopped the whole season on them → **fix 11** (drop and count).
+3. My practice 2023 silver files had a different name from the real one, so both were read together; I moved the practice
+   files out and reloaded gold for 2023 (`station_day` went from 212 627 to 177 256 rows).
+
+The other seasons in Neon (2019, 2024) still hold practice data. 2024 was not run before the deadline.
 
 ## Results on the practice data
 
@@ -113,7 +139,7 @@ BIXI Montréal open data, CC BY 4.0 (Ville de Montréal open-data portal) · Ope
 
 ## AI use
 
-I used Claude (Anthropic) as an assistant. It helped me find and fix nine bugs in the starter code (listed in `CHANGES.md`),
+I used Claude (Anthropic) as an assistant. It helped me find and fix eleven bugs (nine in the starter code, two more found by running the real BIXI files) (listed in `CHANGES.md`),
 write the practice-data generator and the tests in `tests/test_fixes.py`, and draft the documentation in `docs/`. Every changed
 spot in `src/` is marked `[fix N]` or `[AI-assisted (Claude)]`. I ran every command myself on my machine with MongoDB Atlas and Neon.
 

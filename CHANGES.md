@@ -47,3 +47,11 @@ Tested on Python 3.10 + pandas 2.3, Python 3.13 + pandas 3.0 and pandas 3.1: ide
   wrap the cron command in `flock -n` so two runs never overlap; the test line runs once, 3 minutes later, instead of every 5 minutes.
 - `deploy/04_vm_after_cron.sh`: waits for the lock before counting, so it never counts during a run.
 - `.gitignore`: also ignores `.pytest_cache/` and `data/demo/`.
+
+## Fixes found on the REAL BIXI data (19 Dec 2026)   [AI-assisted (Claude)]
+
+- **Fix 10 — `run_pipeline.rides_files`**: the real 2023 zip holds `DonneesOuvertes (1).csv`, with no year in the name, so
+  `--season 2023` found no file. The season folder (`data/bronze/bixi/2023/`) now counts too. Test: `test_fix10_season_from_folder`.
+- **Fix 11 — `silver._clean`**: the real 2023 file has 91 rides with an empty start station (out of ~11 M). The hard
+  not-null gate stopped the whole season on them. They are now dropped and counted (`missing_start_station_dropped`),
+  with a soft-gate warning above 0.1 %; the hard gate stays as a backstop. Test: `test_fix11_missing_start_station_dropped_and_counted`.

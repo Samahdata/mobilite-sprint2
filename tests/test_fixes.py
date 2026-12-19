@@ -116,3 +116,33 @@ def test_download_bixi_reads_the_season_from_the_file_name():
     assert season_of(base + "2025/01/DonneesOuvertes2024_010203040506070809101112.zip") == 2024
     assert season_of(base + "2023/08/DonneesOuverte2022.zip") == 2022
     assert season_of(base + "2023/06/Historique-BIXI-2021.zip") == 2021
+
+
+def test_fix10_season_from_folder(tmp_path, monkeypatch):
+    """[fix 10] A real season file without the year in its name is found through its season folder."""
+    from src import config, run_pipeline
+    d = tmp_path / "bixi" / "2023"; d.mkdir(parents=True)
+    (d / "DonneesOuvertes (1).csv").write_text("x\n")
+    (tmp_path / "bixi" / "OD_2019_part1.csv").write_text("x\n")
+    monkeypatch.setattr(config, "BRONZE", tmp_path)
+    assert [f.name for f in run_pipeline.rides_files(2023)] == ["DonneesOuvertes (1).csv"]
+    assert [f.name for f in run_pipeline.rides_files(2019)] == ["OD_2019_part1.csv"]
+
+
+def test_fix11_missing_start_station_dropped_and_counted():
+    """[fix 11] A few rides with no start station are dropped and counted, not a reason to stop the season."""
+    import pandas as pd
+    from src.schema_registry import to_silver
+    from src.silver import _clean, _gate, RideSchema
+    raw = pd.DataFrame({
+        "STARTSTATIONNAME": ["Metro Mont-Royal", "", "Metro Mont-Royal"],
+        "STARTSTATIONARRONDISSEMENT": ["x"] * 3,
+        "STARTSTATIONLATITUDE": ["45.52"] * 3, "STARTSTATIONLONGITUDE": ["-73.58"] * 3,
+        "ENDSTATIONNAME": ["Berri"] * 3, "ENDSTATIONARRONDISSEMENT": ["x"] * 3,
+        "ENDSTATIONLATITUDE": ["45.51"] * 3, "ENDSTATIONLONGITUDE": ["-73.56"] * 3,
+        "STARTTIMEMS": ["1688220000000", "1688220100000", "1688220200000"],
+        "ENDTIMEMS": ["1688220600000", "1688220700000", "1688220800000"],
+    })
+    s, log = _clean(to_silver(raw, "era_c", "t.csv"))
+    assert log["missing_start_station_dropped"] == 1 and len(s) == 2
+    _gate(RideSchema, s, "t.csv")   # passes now

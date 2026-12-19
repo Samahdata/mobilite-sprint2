@@ -25,6 +25,7 @@ GATES = {
     "max_duration_sec": 7_200,     # BIXI open data excludes > 2 h
     "min_duration_sec": 60,        # and < 1 min
     "max_null_share_end": 0.02,    # rides with no end station (bike not docked)
+    "max_null_share_start": 0.001, # [fix 11] rides with no start station: dropped, warning above 0.1 %
     "max_dup_share": 0.05,         # exact duplicates across files
     "lat_range": (45.3, 45.8), "lon_range": (-74.1, -73.3),
 }
@@ -88,6 +89,11 @@ def _clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     # adapters now give a real missing value; the text forms are still accepted from older code / tests
     df.loc[df["end_station_key"].isin(["name:None", "code:nan", "name:nan"]), "end_station_key"] = None
     log["missing_end_station"] = int(df["end_station_key"].isna().sum())
+    # 6b. [fix 11 — AI-assisted (Claude)] missing START station. The real 2023 file has 91 such rides out of ~11 M
+    # (empty STARTSTATIONNAME). A ride must belong to a station to reach the station marts, so drop it and count it,
+    # like the other decisions here. Before this, the hard not-null gate stopped the whole season on 91 rows.
+    df.loc[df["start_station_key"].isin(["name:None", "code:nan", "name:nan", "name:"]), "start_station_key"] = None
+    ms = df["start_station_key"].isna(); log["missing_start_station_dropped"] = int(ms.sum()); df = df[~ms]
     # 7. exact duplicates (same ride_id) within the chunk
     d = df.duplicated("ride_id"); log["duplicates_in_file"] = int(d.sum()); df = df[~d]
     log["rows_out"] = len(df)
@@ -100,6 +106,8 @@ def _soft_gates(log: dict, n_in: int) -> list[str]:
         warnings.append(f"duplicate share {log['duplicates_in_file']/n_in:.1%} > {GATES['max_dup_share']:.0%}")
     if n_in and log["missing_end_station"] / n_in > GATES["max_null_share_end"]:
         warnings.append(f"missing end station {log['missing_end_station']/n_in:.1%} > {GATES['max_null_share_end']:.0%}")
+    if n_in and log.get("missing_start_station_dropped", 0) / n_in > GATES["max_null_share_start"]:
+        warnings.append(f"missing start station {log['missing_start_station_dropped']/n_in:.2%} > {GATES['max_null_share_start']:.1%}")
     return warnings
 
 

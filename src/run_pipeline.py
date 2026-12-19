@@ -47,7 +47,9 @@ def find_station_file(rides_file: Path) -> Path | None:
 def rides_files(season: int | None) -> list[Path]:
     files = sorted(p for p in (config.BRONZE / "bixi").rglob("*.csv") if "tation" not in p.name.lower())
     if season:
-        files = [f for f in files if str(season) in f.name]
+        # [fix 10 — AI-assisted (Claude)] the real 2023 zip holds "DonneesOuvertes (1).csv": no year in the name.
+        # download_bixi.py unzips each season into data/bronze/bixi/<season>/, so the folder name counts too.
+        files = [f for f in files if str(season) in f.name or f.parent.name == str(season)]
     return files
 
 
