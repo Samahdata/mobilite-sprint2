@@ -1,6 +1,6 @@
 # Mobilité Montréal — BIXI + weather pipeline (Sprint 2 · Data Engineer)
 
-**420-977-VA · AI Development Project · Vanier College** · Instructor: Steve Ataky, Ph.D. · Student: **Samah** *(add your last name)*
+**420-977-VA · AI Development Project · Vanier College** · Instructor: Steve Ataky, Ph.D. · Student: **Samah Sayed**
 
 A monthly batch pipeline: BIXI trip files (three incompatible formats since 2014) and Open-Meteo hourly weather go
 **bronze** (raw files + MongoDB Atlas) → **silver** (one uniform schema, validated, parquet) → **gold** (marts in Neon PostgreSQL).
@@ -121,4 +121,4 @@ spot in `src/` is marked `[fix N]` or `[AI-assisted (Claude)]`. I ran every comm
 
 | Member | Work |
 |---|---|
-| Samah | Everything (individual submission) |
+| Samah Sayed | Everything (individual submission) |
