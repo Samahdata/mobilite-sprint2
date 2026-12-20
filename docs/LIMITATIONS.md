@@ -7,7 +7,7 @@ This file lists what the pipeline does **not** do, what the numbers **cannot** s
 | Question | Why not | What would fix it |
 |---|---|---|
 | **Share of members after 2021** | From 2022 the BIXI files have no member flag. `member_share` is **NULL** from 2022, never 0: 0 would say "no members", NULL says "unknown". | BIXI publishing the member or pass type again |
-| **Was the shorter 2024 duration caused by e-bikes?** | The drift report shows median duration 12.5 → 9.6 min (PSI 0.23), but the files have **no bike type**. E-bikes are a hypothesis, not a finding. | A bike-type / e-bike flag per ride |
+| **Do e-bikes change trip length?** | The files have **no bike type**, so no trip can be linked to an e-bike. (The 12.5 → 9.6 min drop between 2023 and 2024 in my evidence comes from practice data, where I planted it; on real data the median stayed near 11 min from 2021 to 2023.) | A bike-type / e-bike flag per ride |
 | **One station's history across 2021 → 2022** | Before 2022 stations have numeric codes; from 2022 they have only names. There is no reliable bridge, so the series breaks (decision 4). The station-mix PSI across the break (4.88, "major") measures the key change, not behaviour. | Station ids in the 2022+ files, or an official code ↔ name table |
 | **Exact counts of genuinely distinct rides** | BIXI gives no ride id. Our `ride_id` is a hash of (start, end, start station, end station). Two real rides with identical times and stations would be merged as one duplicate. | A native ride id |
 | **Where undocked bikes ended up** | About 2 % of rides have no end station (the bike was never docked). They count as departures but not as arrivals, so `station_day.arrivals` is slightly low. | An end location for undocked rides |

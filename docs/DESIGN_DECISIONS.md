@@ -39,7 +39,7 @@ Each decision gives the choice, the alternative I rejected, and why.
 
 **Chosen.** PSI uses 10 quantile bins of the reference season, with < 0.10 stable, 0.10–0.25 moderate and > 0.25 major. It is computed on duration, hour of day, station mix and weekday, alongside the schema era, KPI continuity and daily volume. Results:
 - **2021 → 2023:** the schema changed and `is_member` availability went from 1.00 to 0.00 (broken). This is the **data engineer's** job: a new adapter, and NULL rather than 0.
-- **2023 → 2024:** duration PSI is 0.23 (moderate, median 12.5 → 9.6 min) and the peak hour moved from 17 h to 18 h, with the same schema. This is the **analyst's or data scientist's** job: explain the change (e-bikes?) and check models trained on 2023.
+- **2023 → 2024 (practice data, shift planted on purpose):** duration PSI is 0.23 (moderate, median 12.5 → 9.6 min) and the peak hour moved from 17 h to 18 h, with the same schema. This shows the report catches a behaviour change; it is not a real finding. On a real shift of this kind, it would be the **analyst's or data scientist's** job to explain it and to check models trained on the previous season. On the real files, 2021 → 2023 shows no such shift (median 10.8 → 10.6 min, PSI 0.001).
 
 **Rejected: deciding on the KS p-value.** With tens of thousands of rides, the p-value is about 0 for any shift (KS p = 5e-78 for a 1-minute change in median between 2021 and 2023). It answers "is there any difference", which is always yes, rather than "how big".
 

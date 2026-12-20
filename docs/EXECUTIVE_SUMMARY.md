@@ -17,14 +17,16 @@ These tables feed the analysts' SQL, the dashboard, and next season's forecastin
 
 - **Format changes.** BIXI has changed its file format three times since 2014. If a new format appears, the platform **stops and raises an alert** instead of guessing.
 - **Bad data.** Impossible values (rides ending before they start, coordinates outside Montréal, trips over 2 hours) are repaired or removed, and **every repair is counted**. If something is still wrong after cleaning, the run stops.
-- **Changes in behaviour.** Each season is compared with the previous one. Two findings so far:
+- **Changes in behaviour.** Each season is compared with the previous one. Findings on the real BIXI data (2021 → 2023, 17 million trips):
   - Since 2022, BIXI no longer says whether a rider is a member, so **member statistics stop in 2021**. They are shown as "unknown", never as zero.
-  - Between 2023 and 2024 the **typical trip got shorter** (12.5 → 9.6 minutes), and the evening peak moved one hour later. The source format did not change, so this looks like a real change in how people ride, possibly e-bikes. It needs an analyst's explanation before last year's models are reused.
+  - **Ridership grew strongly:** about 24 800 trips a day in 2021, about 43 650 in 2023 (+76 %).
+  - **How people ride did not change:** the typical trip stayed close to 11 minutes (10.8 → 10.6), the evening peak stayed at 5 pm, and the weekend share stayed near 27 %.
+  - The 2023 → 2024 comparison in the technical files used **simulated (practice) data**, built to check that the platform detects a shift. It does not describe real riders.
 
 ## What it cannot answer yet
 
 - **Member vs occasional rider** after 2021, because the data is gone from the source.
-- **Whether e-bikes explain the shorter trips**, because there is no bike type in the data.
+- **Whether a change in trip length comes from e-bikes**, because there is no bike type in the data.
 - **One station's history across 2022**, because stations lost their ids and are known only by name since then.
 - **Exact trip counts**, because there is no official trip id, so two identical trips could be counted once.
 
